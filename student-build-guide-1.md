@@ -1,4 +1,4 @@
-# From AI Business Strategy to an AI Safety Analytics Dashboard
+# *AI Safety Analytics Dashboard*
 
 **A student build guide by Mehek Patel · December 2026**
 
