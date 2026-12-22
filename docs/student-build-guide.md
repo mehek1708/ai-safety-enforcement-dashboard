@@ -102,6 +102,9 @@ Before deploying, I compared the database services and free-service meters avail
 
 Check the latest [Azure for Students offer](https://azure.microsoft.com/en-us/free/students), [MySQL free-account instructions](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-deploy-on-azure-free-account), [Azure SQL Database free-tier FAQ](https://learn.microsoft.com/en-us/azure/azure-sql/database/free-tier-faq), and [Cosmos DB free tier](https://learn.microsoft.com/en-us/azure/cosmos-db/free-tier). Offers, regions, eligibility and quotas can change.
 
+![Azure free services](screenshots/azure-free-tier-comparison.png)
+
+*Comparing available Azure database services and their free usage allowances.*
 ### My cost-control checklist
 
 - Check that the subscription is the intended eligible student subscription.
@@ -170,6 +173,14 @@ Choose an Azure region that is available to your subscription; my deployed serve
 The cost panel displayed a nominal estimate of approximately **$18.82/month** before applicable free allowances ($16.06 compute and $2.76 storage). My subscription showed the MySQL free-service meters: up to 750 eligible B1ms compute hours per month, 32 GB of database storage, and 32 GB of locally redundant backup storage. Eligibility, duration, region, pricing, and limits may differ for other students. **Do not assume an estimate will automatically be free:** check your subscription's actual free-services and cost screens before creating anything. See the [Azure MySQL free-account guide](https://learn.microsoft.com/en-us/azure/mysql/flexible-server/how-to-deploy-on-azure-free-account) and [service overview](https://learn.microsoft.com/en-us/azure/mysql/overview).
 
 If you only want to learn the SQL and reporting workflow, a local MySQL 8.4 server is a reasonable alternative.
+
+![Initial Azure cost](screenshots/azure-mysql-initial-cost.png)
+
+*Initial configuration with an estimated monthly cost of $514.04.*
+
+![Optimized Azure configuration](screenshots/azure-mysql-configuration.png)
+
+*Optimized configuration reducing the estimated monthly cost by 96.3%, before applicable free allowances.*
 
 ### Portal procedure
 
@@ -360,7 +371,9 @@ SOURCE sql/mysql/04_validate_data.sql
 
 The expected result is 10 passing record-count checks and 14 passing lifecycle or governance checks, with zero reported violations. These checks cover such things as valid chronology, review decisions, appeals, and follow-up eligibility.
 
+![SQL validation](screenshots/sql-validation-results.png)
 
+*All 24 SQL validation checks passed.*
 
 Here is an excerpt of the expected validation output, transcribed from my successful SQL results (not a replacement screenshot):
 
@@ -403,6 +416,14 @@ The difference between the two views is important. An incident can have multiple
 Detailed SQL design and validation results appear in the [architecture overview](architecture-overview.md).
 
 The views were also reconciled against specific business KPIs. The incident view produced 5,000 records and 5,000 distinct incidents, with 4,794 resolved, 206 open, and 27 high-risk open cases. The enforcement view contained 4,845 decision rows and 4,845 distinct decision IDs; 3,089 were actual enforcement decisions (excluding No Action), and 3,087 had ever been applied.
+
+![Incident analytics](screenshots/sql-incident-analytics.png)
+
+*Validating incident counts, backlog and SLA compliance.*
+
+![Enforcement analytics](screenshots/sql-enforcement-analytics.png)
+
+*Analyzing enforcement decisions, appeals and recurrence rates.*
 
 ```sql
 SELECT COUNT(*) AS rows_loaded,
@@ -490,7 +511,19 @@ Open each CSV in a worksheet. Confirm the first row is treated as headers; prese
 7. Create the ten DAX measures using the code in the [Power BI model guide](powerbi-model.md). Format the four percentage measures with two decimal places.
 8. Reconcile row counts, date range, and KPI values with the expected results in that guide.
 
+![Power Query](screenshots/power-query-import.png)
+
+*Importing and transforming the synthetic datasets using Power Query.*
+
 The relationship is one-to-many because there may eventually be more than one decision for an incident, even though this particular simulation currently has no more than one decision per incident.
+
+![Initial relationship](screenshots/powerbi-initial-relationship.png)
+
+*The initially detected one-to-one relationship before correction.*
+
+![DAX measure](screenshots/dax-response-sla.png)
+
+*Creating the response SLA compliance measure using DAX.*
 
 ### Example measures
 
@@ -583,7 +616,11 @@ Click a blank part of the canvas before adding a new visual rather than changing
 | Cloud-based report editing and Copilot had account limitations. | I used the available Power BI browser tools to build the cards, charts, formatting, and report pages manually. |
 | I wanted a public GitHub portfolio without exposing private cloud details or local commit metadata. | I retained the documentation and SQL code, sanitized the export script, reviewed the repository, and uploaded a clean set of files directly through GitHub's browser interface. |
 
-### Visual: how I resolved the Power BI connection blocker
+![Date hierarchy issue](screenshots/powerbi-date-hierarchy-issue.png)
+
+*The initial chart aggregated incidents by year instead of month, producing a single data point.*
+
+### Visual: How I resolved the Power BI connection blocker
 
 ```mermaid
 flowchart TD
