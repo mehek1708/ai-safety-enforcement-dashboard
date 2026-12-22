@@ -1,0 +1,39 @@
+{
+  "synthetic": true,
+  "affiliation": "Independent portfolio project, not a Microsoft system",
+  "seed": 20261221,
+  "incident_count": 5000,
+  "start_utc": "2026-01-01T00:00:00",
+  "as_of_utc_exclusive": "2026-12-01T00:00:00",
+  "assumptions": [
+    "All users, reviewers, incidents, policies, outcomes and SLA targets are fictional.",
+    "Monthly volume increases, category surges, and a late-November volume spike are intentionally simulated, not observed trends.",
+    "Risk and response times are correlated; long-tail review durations and open cases are intentional.",
+    "One initial case may have multiple reviews; the action is tied to the selected final decision review.",
+    "Incident resolution refers to initial case disposition, not completion of any subsequent appeal.",
+    "30-day recurrence uses subsequent same-account, same-category confirmed incidents known by evaluation.",
+    "Mitigation evaluations exclude pending and overturned actions and incomplete 30-day windows at cutoff.",
+    "Recurrence is descriptive and does not estimate causal mitigation effectiveness.",
+    "Missing values (blank in CSV, NULL in SQL) mean absent or not applicable."
+  ],
+  "table_counts": {
+    "incidents": 5000,
+    "evidence_signals": 10705,
+    "incident_reviews": 5830,
+    "escalations": 2224,
+    "enforcement_actions": 4845,
+    "appeals": 425,
+    "mitigation_evaluations": 2572
+  },
+  "incident_status_counts": {
+    "Resolved": 4794,
+    "In Review": 169,
+    "Open": 37
+  },
+  "severity_counts": {
+    "S1": 1258,
+    "S2": 2074,
+    "S3": 1345,
+    "S4": 323
+  }
+}
